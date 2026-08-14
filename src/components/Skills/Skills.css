@@ -473,7 +473,6 @@
   );
   border-radius: 4px;
   transform-origin: left;
-  animation: skillFill 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
   box-shadow: 0 0 12px var(--skills-accent-glow);
 }
 

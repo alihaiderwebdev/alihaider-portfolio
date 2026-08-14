@@ -18,6 +18,13 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import BoltOutlinedIcon from "@mui/icons-material/BoltOutlined";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
+import { motion } from "framer-motion";
+import {
+  defaultViewport,
+  easeCustom,
+  itemScaleIn,
+  staggerContainer,
+} from "../../utils/animations";
 import "./Skills.css";
 
 const primaryStack = [
@@ -133,52 +140,73 @@ export default function Skills() {
 
       <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
         {/* Section Header */}
-        <Box className="skills-header">
-          <Typography component="span" className="section-eyebrow">
-            What I Work With
-          </Typography>
-          <Typography variant="h2" className="section-title">
-            Core Skills{" "}
-            <span className="section-title-accent">& Stack</span>
-          </Typography>
-          <Typography component="p" className="section-desc">
-            Production-focused React engineering with{" "}
-            <strong>MERN stack</strong> expertise. I specialize in clean,
-            scalable, and performant UI development.
-          </Typography>
-        </Box>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={defaultViewport}
+          transition={{ duration: 0.7, ease: easeCustom }}
+        >
+          <Box className="skills-header">
+            <Typography component="span" className="section-eyebrow">
+              What I Work With
+            </Typography>
+            <Typography variant="h2" className="section-title">
+              Core Skills{" "}
+              <span className="section-title-accent">& Stack</span>
+            </Typography>
+            <Typography component="p" className="section-desc">
+              Production-focused React engineering with{" "}
+              <strong>MERN stack</strong> expertise. I specialize in clean,
+              scalable, and performant UI development.
+            </Typography>
+          </Box>
+        </motion.div>
 
         {/* Primary Stack Showcase */}
-        <Card className="skills-primary-stack" elevation={0}>
-          <Box className="skills-primary__header">
-            <Box className="skills-primary__meta">
-              <span className="skills-primary__label">PRIMARY TECH STACK</span>
-              <span className="skills-primary__line" />
-            </Box>
-            <Typography component="h3" className="skills-primary__title">
-              Daily Driver Technologies
-            </Typography>
-            <Typography component="p" className="skills-primary__subtitle">
-              The modern, production-grade tools I use every day to ship fast,
-              reliable, and beautiful web experiences.
-            </Typography>
-          </Box>
-
-          <Box className="skills-primary__tags">
-            {primaryStack.map((tech, i) => (
-              <Box
-                key={tech.label}
-                className={`skills-primary__tag animate-fade-up delay-${
-                  (i % 6) + 1
-                }`}
-                title={tech.label}
-              >
-                <Box className="skills-primary__icon">{tech.icon}</Box>
-                <span className="skills-primary__tag-label">{tech.label}</span>
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={defaultViewport}
+          transition={{ duration: 0.75, ease: easeCustom }}
+        >
+          <Card className="skills-primary-stack" elevation={0}>
+            <Box className="skills-primary__header">
+              <Box className="skills-primary__meta">
+                <span className="skills-primary__label">PRIMARY TECH STACK</span>
+                <span className="skills-primary__line" />
               </Box>
-            ))}
-          </Box>
-        </Card>
+              <Typography component="h3" className="skills-primary__title">
+                Daily Driver Technologies
+              </Typography>
+              <Typography component="p" className="skills-primary__subtitle">
+                The modern, production-grade tools I use every day to ship fast,
+                reliable, and beautiful web experiences.
+              </Typography>
+            </Box>
+
+            <motion.div
+              variants={staggerContainer(0.04, 0.2)}
+              initial="hidden"
+              whileInView="visible"
+              viewport={defaultViewport}
+              className="skills-primary__tags"
+            >
+              {primaryStack.map((tech) => (
+                <motion.div
+                  key={tech.label}
+                  variants={itemScaleIn}
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                  className="skills-primary__tag"
+                  title={tech.label}
+                >
+                  <Box className="skills-primary__icon">{tech.icon}</Box>
+                  <span className="skills-primary__tag-label">{tech.label}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+          </Card>
+        </motion.div>
 
         {/* Skill Groups Grid */}
         <Box className="skills-grid-meta" aria-hidden="true">
@@ -200,50 +228,77 @@ export default function Skills() {
 
 function SkillCard({ group, index }) {
   return (
-    <Card
-      className={`skill-card animate-fade-up delay-${(index % 6) + 1}`}
-      elevation={0}
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 35 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.65,
+            delay: (index % 3) * 0.1,
+            ease: easeCustom,
+          },
+        },
+      }}
+      initial="hidden"
+      whileInView="visible"
+      viewport={defaultViewport}
+      whileHover={{ y: -6 }}
+      style={{ height: "100%" }}
     >
-      <CardContent sx={{ p: 0, height: "100%" }}>
-        {/* Header with icon */}
-        <Box className="skill-card__header">
-          <Box className="skill-card__icon">{group.icon}</Box>
-          <Box className="skill-card__num" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
+      <Card className="skill-card" elevation={0}>
+        <CardContent sx={{ p: 0, height: "100%" }}>
+          {/* Header with icon */}
+          <Box className="skill-card__header">
+            <Box className="skill-card__icon">{group.icon}</Box>
+            <Box className="skill-card__num" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </Box>
           </Box>
-        </Box>
 
-        {/* Title + subtitle */}
-        <Typography variant="h3" className="skill-card__title">
-          {group.title}
-        </Typography>
-        <Typography component="p" className="skill-card__subtitle">
-          {group.subtitle}
-        </Typography>
+          {/* Title + subtitle */}
+          <Typography variant="h3" className="skill-card__title">
+            {group.title}
+          </Typography>
+          <Typography component="p" className="skill-card__subtitle">
+            {group.subtitle}
+          </Typography>
 
-        {/* Proficiency bar */}
-        <Box className="skill-card__level">
-          <Box className="skill-card__level-meta">
-            <span className="skill-card__level-label">Proficiency</span>
-            <span className="skill-card__level-val">{group.level}%</span>
+          {/* Proficiency bar */}
+          <Box className="skill-card__level">
+            <Box className="skill-card__level-meta">
+              <span className="skill-card__level-label">Proficiency</span>
+              <span className="skill-card__level-val">{group.level}%</span>
+            </Box>
+            <Box className="skill-card__level-track">
+              <motion.div
+                className="skill-card__level-fill"
+                variants={{
+                  hidden: { width: "0%" },
+                  visible: {
+                    width: `${group.level}%`,
+                    transition: {
+                      duration: 1.1,
+                      delay: 0.2 + (index % 3) * 0.1,
+                      ease: easeCustom,
+                    },
+                  },
+                }}
+              />
+            </Box>
           </Box>
-          <Box className="skill-card__level-track">
-            <Box
-              className="skill-card__level-fill"
-              sx={{ width: `${group.level}%` }}
-            />
-          </Box>
-        </Box>
 
-        {/* Tags */}
-        <Box className="skill-card__tags">
-          {group.items.map((item) => (
-            <span key={item} className="skill-tag">
-              {item}
-            </span>
-          ))}
-        </Box>
-      </CardContent>
-    </Card>
+          {/* Tags */}
+          <Box className="skill-card__tags">
+            {group.items.map((item) => (
+              <span key={item} className="skill-tag">
+                {item}
+              </span>
+            ))}
+          </Box>
+        </CardContent>
+      </Card>
+    </motion.div>
   );
-}
+}

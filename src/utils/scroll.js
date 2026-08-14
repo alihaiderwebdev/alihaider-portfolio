@@ -24,10 +24,17 @@ export const scrollToId = (idOrHash, options = {}) => {
   if (!target) return;
 
   const offset = options.offset ?? getScrollOffset();
-  const behavior = options.behavior ?? "smooth";
-  const top = target.getBoundingClientRect().top + window.scrollY - offset;
 
-  window.scrollTo({ top, behavior });
+  if (window.__lenis) {
+    window.__lenis.scrollTo(target, {
+      offset: -offset,
+      duration: options.duration ?? 1.2,
+    });
+  } else {
+    const behavior = options.behavior ?? "smooth";
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior });
+  }
 };
 
 export const handleAnchorScroll = (event, idOrHash, options) => {

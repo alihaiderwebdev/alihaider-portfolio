@@ -23,6 +23,8 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import { personal } from "../../data/portfolio";
 import { scrollToId } from "../../utils/scroll";
+import { motion } from "framer-motion";
+import { easeCustom } from "../../utils/animations";
 import "./Navbar.css";
 
 const NAV_LINKS = [
@@ -125,130 +127,154 @@ export default function Navbar() {
         aria-label="Primary navigation"
         sx={appBarStyles}
       >
-        <Container maxWidth="lg">
-          <Toolbar
-            disableGutters
-            sx={{
-              py: { xs: 1, md: 1.25 },
-              gap: 2,
-              minHeight: { xs: 64, md: 72 },
-            }}
-          >
-            {/* Brand */}
-            <Button
-              component="a"
-              href="#hero"
-              onClick={(e) => scrollToSection(e, "hero")}
-              className="navbar__logo"
-              disableRipple
-              aria-label="Ali Haider — Go to homepage"
-            >
-              <span className="navbar__logo-mark">AH</span>
-              <span className="navbar__logo-text">
-                Ali Haider
-                <span className="navbar__logo-sub">Developer</span>
-              </span>
-            </Button>
-
-            {/* Desktop Nav */}
-            <Box
-              component="ul"
+        <motion.div
+          initial={{ y: -24, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.7, ease: easeCustom }}
+        >
+          <Container maxWidth="lg">
+            <Toolbar
+              disableGutters
               sx={{
-                display: { xs: "none", md: "flex" },
-                flex: 1,
-                justifyContent: "center",
-                gap: 0.25,
-                listStyle: "none",
-                m: 0,
-                p: 0,
+                py: { xs: 1, md: 1.25 },
+                gap: 2,
+                minHeight: { xs: 64, md: 72 },
               }}
             >
-              {NAV_LINKS.map((link) => (
-                <li key={link.id}>
+              {/* Brand */}
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Button
+                  component="a"
+                  href="#hero"
+                  onClick={(e) => scrollToSection(e, "hero")}
+                  className="navbar__logo"
+                  disableRipple
+                  aria-label="Ali Haider — Go to homepage"
+                >
+                  <span className="navbar__logo-mark">AH</span>
+                  <span className="navbar__logo-text">
+                    Ali Haider
+                    <span className="navbar__logo-sub">Developer</span>
+                  </span>
+                </Button>
+              </motion.div>
+
+              {/* Desktop Nav */}
+              <Box
+                component="ul"
+                sx={{
+                  display: { xs: "none", md: "flex" },
+                  flex: 1,
+                  justifyContent: "center",
+                  gap: 0.25,
+                  listStyle: "none",
+                  m: 0,
+                  p: 0,
+                }}
+              >
+                {NAV_LINKS.map((link, index) => (
+                  <motion.li
+                    key={link.id}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.15 + index * 0.05,
+                      ease: easeCustom,
+                    }}
+                  >
+                    <Button
+                      component="a"
+                      href={`#${link.id}`}
+                      onClick={(e) => scrollToSection(e, link.id)}
+                      className={`navbar__link ${
+                        activeId === link.id ? "navbar__link--active" : ""
+                      }`}
+                      disableRipple
+                      aria-current={activeId === link.id ? "page" : undefined}
+                    >
+                      {/* <span className="navbar__link-num">{link.num}</span> */}
+                      <span className="navbar__link-text">{link.label}</span>
+                    </Button>
+                  </motion.li>
+                ))}
+              </Box>
+
+              {/* Desktop Actions */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.35, ease: easeCustom }}
+                style={{ display: "contents" }}
+              >
+                <Box
+                  sx={{
+                    display: { xs: "none", md: "flex" },
+                    alignItems: "center",
+                    gap: 0.5,
+                  }}
+                >
+                  {personal?.links?.github && (
+                    <Tooltip title="GitHub" arrow placement="bottom">
+                      <IconButton
+                        component="a"
+                        href={personal.links.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="View GitHub profile"
+                        className="navbar__icon-btn"
+                        size="small"
+                      >
+                        <GitHubIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  )}
+                  {personal?.links?.linkedin && (
+                    <Tooltip title="LinkedIn" arrow placement="bottom">
+                      <IconButton
+                        component="a"
+                        href={personal.links.linkedin}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="View LinkedIn profile"
+                        className="navbar__icon-btn"
+                        size="small"
+                      >
+                        <LinkedInIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  )}
+
+                  <Box className="navbar__divider" aria-hidden="true" />
+
                   <Button
                     component="a"
-                    href={`#${link.id}`}
-                    onClick={(e) => scrollToSection(e, link.id)}
-                    className={`navbar__link ${
-                      activeId === link.id ? "navbar__link--active" : ""
-                    }`}
-                    disableRipple
-                    aria-current={activeId === link.id ? "page" : undefined}
+                    href="#contact"
+                    onClick={(e) => scrollToSection(e, "contact")}
+                    variant="contained"
+                    className="navbar__cta"
+                    endIcon={<ArrowOutwardIcon sx={{ fontSize: 16 }} />}
                   >
-                    {/* <span className="navbar__link-num">{link.num}</span> */}
-                    <span className="navbar__link-text">{link.label}</span>
+                    Hire Me
                   </Button>
-                </li>
-              ))}
-            </Box>
+                </Box>
+              </motion.div>
 
-            {/* Desktop Actions */}
-            <Box
-              sx={{
-                display: { xs: "none", md: "flex" },
-                alignItems: "center",
-                gap: 0.5,
-              }}
-            >
-              {personal?.links?.github && (
-                <Tooltip title="GitHub" arrow placement="bottom">
-                  <IconButton
-                    component="a"
-                    href={personal.links.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="View GitHub profile"
-                    className="navbar__icon-btn"
-                    size="small"
-                  >
-                    <GitHubIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              )}
-              {personal?.links?.linkedin && (
-                <Tooltip title="LinkedIn" arrow placement="bottom">
-                  <IconButton
-                    component="a"
-                    href={personal.links.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="View LinkedIn profile"
-                    className="navbar__icon-btn"
-                    size="small"
-                  >
-                    <LinkedInIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              )}
-
-              <Box className="navbar__divider" aria-hidden="true" />
-
-              <Button
-                component="a"
-                href="#contact"
-                onClick={(e) => scrollToSection(e, "contact")}
-                variant="contained"
-                className="navbar__cta"
-                endIcon={<ArrowOutwardIcon sx={{ fontSize: 16 }} />}
+              {/* Mobile Menu Toggle */}
+              <IconButton
+                aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={open}
+                aria-controls="mobile-nav-drawer"
+                onClick={() => setOpen((prev) => !prev)}
+                sx={{ display: { xs: "inline-flex", md: "none" }, ml: "auto" }}
+                className="navbar__menu-btn"
+                edge="end"
               >
-                Hire Me
-              </Button>
-            </Box>
-
-            {/* Mobile Menu Toggle */}
-            <IconButton
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={open}
-              aria-controls="mobile-nav-drawer"
-              onClick={() => setOpen((prev) => !prev)}
-              sx={{ display: { xs: "inline-flex", md: "none" }, ml: "auto" }}
-              className="navbar__menu-btn"
-              edge="end"
-            >
-              {open ? <CloseIcon /> : <MenuIcon />}
-            </IconButton>
-          </Toolbar>
-        </Container>
+                {open ? <CloseIcon /> : <MenuIcon />}
+              </IconButton>
+            </Toolbar>
+          </Container>
+        </motion.div>
       </AppBar>
 
       {/* Drawer */}

@@ -20,6 +20,13 @@
   border-radius: 20px !important;
   border: 1px solid var(--proj-border) !important;
   overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.project-card:hover {
+  border-color: var(--proj-border-strong) !important;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(59, 130, 246, 0.15) !important;
 }
 
 /* LAYOUT */
