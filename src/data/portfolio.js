@@ -92,6 +92,20 @@ export const projects = [
 
 export const experience = [
   {
+    role: "Full Stack Developer",
+    company: "Practice Management Experts (PMEX)",
+    location: "Lahore, Pakistan",
+    period: "May 2026 – Present",
+    type: "On-site",
+    bullets: [
+      "Develop end-to-end features for healthcare applications, including EHR and practice management systems, using React.js, Node.js, and REST APIs.",
+      "Build reusable, responsive React components from UI/UX designs, keeping the interface consistent across modules.",
+      "Integrate frontend applications with backend REST APIs, handling data fetching, form validation, and loading and error states.",
+      "Implement role-based views for multi-user healthcare workflows (e.g., admin, staff, provider).",
+      "Collaborate with designers, backend developers and product leads to deliver features on schedule.",
+    ],
+  },
+  {
     role: "Frontend Developer Intern",
     company: "7 Kings Code",
     location: "Lahore, Pakistan",

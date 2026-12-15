@@ -30,8 +30,8 @@ const TECH_STACK = [
 ];
 
 const STATS = [
-  { value: "4+", label: "Months Experience" },
-  { value: "10+", label: "Projects Delivered" },
+  { value: "1+", label: "Year Experience" },
+  { value: "12+", label: "Projects Delivered" },
   { value: "2+", label: "Internships" },
 ];
 
@@ -352,4 +352,4 @@ export default function Hero() {
       </motion.div>
     </Box>
   );
-}
+}

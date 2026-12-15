@@ -193,8 +193,6 @@ export default function Experience() {
                     whileHover={{ y: -4 }}
                   >
                     <Box className="education-card">
-                      <span className="education-card__year">{item.year}</span>
-
                       <Typography className="education-card__degree">
                         {item.degree}
                       </Typography>
@@ -202,6 +200,8 @@ export default function Experience() {
                       <Typography className="education-card__school">
                         {item.institution}
                       </Typography>
+
+                      <span className="education-card__year">{item.year}</span>
                     </Box>
                   </motion.div>
                 ))}
@@ -227,4 +227,4 @@ export default function Experience() {
       </Container>
     </Box>
   );
-}
+}
