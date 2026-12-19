@@ -8,7 +8,7 @@ import "./Hero.css";
 
 gsap.registerPlugin(useGSAP);
 
-const SEEN_KEY = "ah-intro-seen";
+
 
 export default function Hero() {
   const root = useRef(null);
@@ -22,53 +22,38 @@ export default function Hero() {
 
   useGSAP(
     () => {
-      const q = gsap.utils.selector(root);
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let seen = false;
-      try {
-        seen = sessionStorage.getItem(SEEN_KEY) === "1";
-      } catch {
-        /* storage blocked */
-      }
-      if (reduce || seen) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const counter = q(".hero__count")[0];
-      const count = { n: 0 };
+      const q = gsap.utils.selector(root);
+      const shutter = q(".hero__shutter")[0];
+      const nav = document.querySelector(".nav");
       document.documentElement.style.overflow = "hidden";
 
-      gsap.set(q(".hero__shutter"), { display: "grid" });
+      gsap.set(shutter, { display: "grid", "--line": 0 });
       gsap.set(q(".hero__line > span"), { yPercent: 110 });
       gsap.set(q(".hero__fade"), { opacity: 0, y: 24 });
       gsap.set(q(".hero__portrait"), { clipPath: "inset(0% 0% 0% 100%)" });
       gsap.set(q(".hero__beam"), { opacity: 0 });
+      gsap.set(q(".hero__bar"), { yPercent: 100 });
+      if (nav) gsap.set(nav, { yPercent: -100, opacity: 0 });
 
       const tl = gsap.timeline({
         defaults: { ease: "expo.out" },
         onComplete: () => {
+          gsap.set(shutter, { display: "none" });
           document.documentElement.style.overflow = "";
-          try {
-            sessionStorage.setItem(SEEN_KEY, "1");
-          } catch {
-            /* storage blocked */
-          }
         },
       });
 
-      tl.to(count, {
-        n: 100,
-        duration: 1.4,
-        ease: "power2.inOut",
-        onUpdate: () => {
-          counter.textContent = String(Math.round(count.n)).padStart(3, "0");
-        },
-      })
-        .to(counter, { opacity: 0, duration: 0.3 })
-        .to(q(".hero__shutter-top"), { yPercent: -100, duration: 1.1, ease: "expo.inOut" })
-        .to(q(".hero__shutter-bottom"), { yPercent: 100, duration: 1.1, ease: "expo.inOut" }, "<")
-        .set(q(".hero__shutter"), { display: "none" })
-        .to(q(".hero__beam"), { opacity: 1, duration: 1.4 }, "-=0.8")
-        .to(q(".hero__line > span"), { yPercent: 0, duration: 1.2, stagger: 0.12 }, "-=1.2")
-        .to(q(".hero__portrait"), { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" }, "<0.1")
+      tl.to(shutter, { "--line": 1, duration: 0.55, ease: "power3.inOut" })
+        .to(q(".hero__shutter-top"), { yPercent: -100, duration: 1, ease: "expo.inOut" }, ">0.05")
+        .to(q(".hero__shutter-bottom"), { yPercent: 100, duration: 1, ease: "expo.inOut" }, "<")
+        .to(shutter, { "--line": 0, duration: 0.35, ease: "power2.in" }, "<")
+        .to(q(".hero__beam"), { opacity: 1, duration: 1.2 }, "-=0.6")
+        .to(q(".hero__line > span"), { yPercent: 0, duration: 1.1 }, "-=0.8")
+        .to(q(".hero__portrait"), { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" }, "<0.05");
+      if (nav) tl.to(nav, { yPercent: 0, opacity: 1, duration: 0.9 }, "<0.1");
+      tl.to(q(".hero__bar"), { yPercent: 0, duration: 0.9 }, "<")
         .to(q(".hero__fade"), { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, "-=0.7");
     },
     { scope: root }

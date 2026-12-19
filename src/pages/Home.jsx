@@ -11,6 +11,8 @@ const Experience = lazy(() => import("../components/Experience/Experience"));
 const Certificates = lazy(() => import("../components/Certificates/Certificates"));
 const Contact = lazy(() => import("../components/Contact/Contact"));
 const Cinematic = lazy(() => import("../components/Cinematic/Cinematic"));
+const Stats = lazy(() => import("../components/Stats/Stats"));
+const Alive = lazy(() => import("../components/Alive/Alive"));
 const Footer = lazy(() => import("../components/Footer/Footer"));
 
 export default function Home() {
@@ -23,12 +25,14 @@ export default function Home() {
         <Marquee />
         <Suspense fallback={null}>
           <About />
+          <Stats />
           <Skills />
           <Projects />
           <Experience />
           <Certificates />
           <Contact />
           <Cinematic />
+          <Alive />
         </Suspense>
       </main>
       <Suspense fallback={null}>

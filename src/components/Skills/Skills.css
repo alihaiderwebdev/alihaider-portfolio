@@ -7,7 +7,7 @@
   --body: "Plus Jakarta Sans", system-ui, sans-serif;
 
   position: relative;
-  padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) clamp(4rem, 9vw, 7rem);
   color: var(--projector);
   font-family: var(--body);
   background:
