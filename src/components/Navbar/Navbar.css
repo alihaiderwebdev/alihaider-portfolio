@@ -53,7 +53,7 @@
   border-radius: 8px;
   background: var(--brand-gradient);
   color: #fff;
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -73,7 +73,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: clamp(14px, 3vw, 16px);
   font-weight: 400;
   color: var(--text-1);

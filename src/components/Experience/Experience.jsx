@@ -1,230 +1,164 @@
-import { Box, Chip, Container, Grid, Stack, Typography } from "@mui/material";
-import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
-import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
-import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
-import { motion } from "framer-motion";
-import { education, experience } from "../../data/portfolio";
-import {
-  defaultViewport,
-  easeCustom,
-  itemFadeUp,
-  staggerContainer,
-} from "../../utils/animations";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { education } from "../../data/portfolio";
 import "./Experience.css";
 
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const ROLES = [
+  {
+    id: "pmex",
+    period: "May 2026 to Present",
+    role: "Full Stack Developer",
+    company: "Practice Management Experts (PMEX)",
+    place: "Lahore, Pakistan, on-site",
+    current: true,
+    bullets: [
+      "Develop end-to-end features for healthcare applications, including EHR and practice management systems, using React.js, Node.js and REST APIs.",
+      "Convert UI/UX designs into reusable, responsive React components.",
+      "Integrate frontend applications with backend REST APIs.",
+      "Collaborate with designers and backend developers, using Git for version control.",
+    ],
+    stack: ["React.js", "Node.js", "REST APIs", "Git"],
+  },
+  {
+    id: "sevenkings",
+    period: "Jan 2026 to Apr 2026",
+    role: "Frontend Developer Intern",
+    company: "7Kings Code",
+    place: "Lahore, Pakistan, on-site",
+    bullets: [
+      "Built 10+ responsive pages in Sitecore Page Builder using React component architecture.",
+      "Implemented drag-and-drop dynamic layouts so non-technical editors could publish pages without developer help.",
+      "Resolved 25+ UI/UX bugs through Jira in sprint cycles.",
+      "Collaborated with senior developers in Agile sprints and sprint reviews.",
+    ],
+    stack: ["React.js", "Sitecore", "Jira"],
+  },
+  {
+    id: "udevs",
+    period: "Jan 2026 to Mar 2026",
+    role: "Full Stack Web Developer Intern",
+    company: "U Devs, training program",
+    place: "Remote",
+    bullets: [
+      "Led a 6-member team to build a healthcare SaaS platform with Patient, Doctor and Admin dashboards and real-time appointment scheduling.",
+      "Built 12+ secure REST APIs with JWT authentication and RBAC, ensuring controlled access by user role.",
+      "Applied Git branching strategies and clean code standards across deliverables.",
+    ],
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT"],
+  },
+];
+
 export default function Experience() {
-  const roleCount = experience?.length ?? 0;
-  const eduCount = education?.length ?? 0;
-  const remoteCount =
-    experience?.filter((item) => item.type === "Remote").length ?? 0;
+  const root = useRef(null);
+  const [open, setOpen] = useState(0);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.fromTo(
+        ".career__progress",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".career__list",
+            start: "top 70%",
+            end: "bottom 60%",
+            scrub: true,
+          },
+        }
+      );
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+      }
+    },
+    { scope: root }
+  );
+
+  useEffect(() => {
+    const t = setTimeout(() => ScrollTrigger.refresh(), 650);
+    return () => clearTimeout(t);
+  }, [open]);
 
   return (
-    <Box component="section" id="experience" className="experience-section">
-      <Box className="experience-bg" aria-hidden="true">
-        <Box className="experience-bg__grid" />
-        <Box className="experience-bg__glow experience-bg__glow--one" />
-        <Box className="experience-bg__glow experience-bg__glow--two" />
-      </Box>
+    <section className="career" id="experience" ref={root} aria-labelledby="career-title">
+      <h2 id="career-title" className="career__title">
+        Career
+      </h2>
 
-      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
-        {/* HEADER */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={defaultViewport}
-          transition={{ duration: 0.7, ease: easeCustom }}
-        >
-          <Box className="experience-header">
-            <Typography component="span" className="section-eyebrow">
-              Experience
-            </Typography>
+      <div className="career__list">
+        <span className="career__track" aria-hidden="true" />
+        <span className="career__progress" aria-hidden="true" />
 
-            <Typography variant="h2" className="section-title">
-              Career timeline &
-              <span className="section-title-accent"> education</span>
-            </Typography>
-
-            <Typography component="p" className="section-desc">
-              Hands-on experience across real-world projects, paired with academic
-              milestones and continuous learning.
-            </Typography>
-          </Box>
-        </motion.div>
-
-        {/* STATS */}
-        <motion.div
-          variants={staggerContainer(0.08, 0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="experience-stats"
-        >
-          <motion.div
-            variants={itemFadeUp}
-            whileHover={{ y: -3 }}
-            className="experience-stat"
-          >
-            <span className="experience-stat__value">{roleCount}</span>
-            <span className="experience-stat__label">Roles</span>
-          </motion.div>
-
-          <motion.div
-            variants={itemFadeUp}
-            whileHover={{ y: -3 }}
-            className="experience-stat"
-          >
-            <span className="experience-stat__value">{eduCount}</span>
-            <span className="experience-stat__label">Education</span>
-          </motion.div>
-
-          <motion.div
-            variants={itemFadeUp}
-            whileHover={{ y: -3 }}
-            className="experience-stat"
-          >
-            <span className="experience-stat__value">{remoteCount}</span>
-            <span className="experience-stat__label">Remote</span>
-          </motion.div>
-        </motion.div>
-
-        <Grid container spacing={{ xs: 3, md: 4 }} className="experience-grid">
-          {/* EXPERIENCE */}
-          <Grid item xs={12} md={7} className="experience-column">
-            <motion.div
-              initial={{ opacity: 0, x: -35 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={defaultViewport}
-              transition={{ duration: 0.8, ease: easeCustom }}
-            >
-              <Box className="experience-column__header">
-                <WorkOutlineIcon className="experience-column__icon" />
-                <Typography className="experience-column__title">
-                  Professional Experience
-                </Typography>
-              </Box>
-
-              <Stack spacing={2} className="experience-list">
-                {experience.map((item, index) => (
-                  <motion.div
-                    key={`${item.role}-${item.company}-${item.period}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={defaultViewport}
-                    transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
-                      ease: easeCustom,
-                    }}
-                    whileHover={{ y: -4 }}
-                  >
-                    <Box className="experience-card">
-                      <Box className="experience-card__top">
-                        <Box>
-                          <Typography className="experience-card__role">
-                            {item.role}
-                          </Typography>
-
-                          <Typography className="experience-card__company">
-                            {item.company}
-                          </Typography>
-                        </Box>
-
-                        <Chip
-                          label={item.type}
-                          size="small"
-                          className={`experience-card__chip experience-card__chip--${
-                            item.type === "Remote" ? "remote" : "onsite"
-                          }`}
-                        />
-                      </Box>
-
-                      <Box className="experience-card__meta">
-                        <span>
-                          <LocationOnOutlinedIcon />
-                          {item.location}
-                        </span>
-
-                        <span>
-                          <CalendarMonthOutlinedIcon />
-                          {item.period}
-                        </span>
-                      </Box>
-
-                      <ul className="experience-card__bullets">
-                        {item.bullets.map((bullet, idx) => (
-                          <li key={`${item.role}-${idx}`}>{bullet}</li>
-                        ))}
-                      </ul>
-                    </Box>
-                  </motion.div>
-                ))}
-              </Stack>
-            </motion.div>
-          </Grid>
-
-          {/* EDUCATION */}
-          <Grid item xs={12} md={5} className="experience-column">
-            <motion.div
-              initial={{ opacity: 0, x: 35 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={defaultViewport}
-              transition={{ duration: 0.8, ease: easeCustom }}
-            >
-              <Box className="experience-column__header">
-                <SchoolOutlinedIcon className="experience-column__icon" />
-                <Typography className="experience-column__title">
-                  Education
-                </Typography>
-              </Box>
-
-              <Stack spacing={2} className="education-list">
-                {education.map((item, index) => (
-                  <motion.div
-                    key={`${item.degree}-${item.institution}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={defaultViewport}
-                    transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
-                      ease: easeCustom,
-                    }}
-                    whileHover={{ y: -4 }}
-                  >
-                    <Box className="education-card">
-                      <Typography className="education-card__degree">
-                        {item.degree}
-                      </Typography>
-
-                      <Typography className="education-card__school">
-                        {item.institution}
-                      </Typography>
-
-                      <span className="education-card__year">{item.year}</span>
-                    </Box>
-                  </motion.div>
-                ))}
-              </Stack>
-
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={defaultViewport}
-                transition={{ duration: 0.6, delay: 0.25, ease: easeCustom }}
+        {ROLES.map((r, i) => {
+          const isOpen = open === i;
+          return (
+            <div className={`career__item${isOpen ? " is-open" : ""}`} key={r.id}>
+              <span className="career__dot" aria-hidden="true" />
+              <button
+                type="button"
+                className="career__head"
+                aria-expanded={isOpen}
+                aria-controls={`panel-${r.id}`}
+                id={`head-${r.id}`}
+                onClick={() => setOpen(isOpen ? -1 : i)}
               >
-                <Box className="experience-note">
-                  <span className="experience-note__label">Focus</span>
-                  <p>
-                    Building React-driven user interfaces with strong full-stack
-                    fundamentals and modern tooling.
-                  </p>
-                </Box>
-              </motion.div>
-            </motion.div>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+                <span className="career__period">{r.period}</span>
+                <span className="career__role">
+                  <strong>{r.role}</strong>
+                  <span>
+                    {r.company}
+                    {r.current && <em className="career__now">Current role</em>}
+                  </span>
+                </span>
+                <span className="career__icon" aria-hidden="true">+</span>
+              </button>
+
+              <div
+                className="career__panel"
+                id={`panel-${r.id}`}
+                role="region"
+                aria-labelledby={`head-${r.id}`}
+                inert={!isOpen}
+              >
+                <div className="career__panel-inner">
+                  <p className="career__place">{r.place}</p>
+                  <ul className="career__bullets">
+                    {r.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                  <ul className="career__stack">
+                    {r.stack.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="career__edu">
+        <h3>Education</h3>
+        <ul>
+          {education.filter((e) => !/full stack/i.test(e.degree)).map((e) => (
+            <li key={e.degree}>
+              <span className="career__edu-year">{e.year}</span>
+              <span>
+                <strong>{e.degree}</strong>
+                <span>{e.institution}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

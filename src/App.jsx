@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Home from "./pages/Home";
 import ProjectDetail from "./pages/ProjectDetail";
 import "./Global.css";
@@ -17,6 +18,7 @@ export default function App() {
     });
 
     window.__lenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
 
     let animationFrameId;
     function raf(time) {

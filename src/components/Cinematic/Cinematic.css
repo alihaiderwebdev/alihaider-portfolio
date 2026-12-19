@@ -1,0 +1,61 @@
+.cin__progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10001;
+  background: #c8a24a; transform: scaleX(0); transform-origin: left center;
+  pointer-events: none;
+}
+
+.cin__curtain { position: fixed; inset: 0; z-index: 10000; display: none; }
+.cin__panel { position: absolute; top: 0; bottom: 0; width: 25.2%; transform: scaleY(0); }
+.cin__panel:nth-child(1) { left: 0; background: #2a060e; }
+.cin__panel:nth-child(2) { left: 25%; background: #4a0e1a; }
+.cin__panel:nth-child(3) { left: 50%; background: #2a060e; }
+.cin__panel:nth-child(4) { left: 74.8%; background: #4a0e1a; }
+.cin__label {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(1.5rem, 4vw, 3rem); color: #fff1d0; pointer-events: none;
+}
+
+.cin__ring {
+  position: fixed; left: 0; top: 0; z-index: 10002; pointer-events: none;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 1px solid #fff1d0; border-radius: 50%; opacity: 0;
+  transition: width 0.3s, height 0.3s, margin 0.3s, background 0.3s,
+    border-color 0.3s, opacity 0.3s;
+}
+.cin__ring.is-hot {
+  width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  background: rgba(200, 162, 74, 0.18); border-color: #c8a24a;
+}
+
+/* Level HUD */
+.cin__hud {
+  position: fixed; right: 1.1rem; top: 50%; transform: translateY(-50%);
+  z-index: 9000; display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem;
+}
+.cin__hud button {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0;
+  background: none; border: 0; cursor: pointer; color: #9a9fae;
+  font: 600 0.72rem "Plus Jakarta Sans", system-ui, sans-serif;
+  transition: color 0.3s;
+}
+.cin__hud-label {
+  opacity: 0; transform: translateX(8px); color: #fff1d0; white-space: nowrap;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.cin__hud-num { display: flex; align-items: center; gap: 0.4rem; }
+.cin__hud-num::after {
+  content: ""; width: 14px; height: 1px; background: currentColor;
+  transition: width 0.35s;
+}
+.cin__hud button:hover .cin__hud-label,
+.cin__hud button:hover .cin__hud-label { opacity: 1; transform: none; }
+.cin__hud button:hover, .cin__hud button.is-on { color: #c8a24a; }
+.cin__hud button.is-on .cin__hud-num::after { width: 34px; }
+.cin__hud button:focus-visible { outline: 2px solid #fff1d0; outline-offset: 3px; }
+
+@media (pointer: coarse) { .cin__ring { display: none; } }
+@media (max-width: 1100px), (pointer: coarse) { .cin__hud { display: none; } }
+@media (min-width: 1101px) and (pointer: fine) {
+  section.about, section.skills, section.projects, section.career, section.certs, section.contact { padding-right: max(clamp(1rem, 4vw, 3rem), 5.5rem); }
+}

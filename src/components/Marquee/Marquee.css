@@ -1,0 +1,19 @@
+.mq {
+  overflow: hidden; background: #0d0a0b; padding: 1.1rem 0;
+  border-top: 1px solid rgba(255, 241, 208, 0.16);
+  border-bottom: 1px solid rgba(255, 241, 208, 0.16);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.mq__track { display: flex; width: max-content; will-change: transform; }
+.mq__group { display: flex; align-items: center; flex: none; }
+.mq__item {
+  display: flex; align-items: center; white-space: nowrap;
+  font-weight: 800; font-size: clamp(1.6rem, 4.5vw, 3.6rem);
+  letter-spacing: -0.02em; color: #fff1d0;
+}
+.mq__item.is-outline { color: transparent; -webkit-text-stroke: 1px #fff1d0; }
+.mq__icon { flex: none; width: 0.85em; height: 0.85em; margin-right: 0.35em; color: #c8a24a; }
+.mq__dot {
+  display: inline-block; flex: none; width: 0.45em; height: 0.45em;
+  margin: 0 0.9em; border-radius: 50%; background: #c8a24a;
+}

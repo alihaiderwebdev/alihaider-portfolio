@@ -1,304 +1,154 @@
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import {
-  Box,
-  Card,
-  CardContent,
-  Container,
-  Grid,
-  Stack,
-  Typography,
-} from "@mui/material";
-import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
-import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
-import PhoneIphoneOutlinedIcon from "@mui/icons-material/PhoneIphoneOutlined";
-import HubOutlinedIcon from "@mui/icons-material/HubOutlined";
-import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
-import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
-import StorageOutlinedIcon from "@mui/icons-material/StorageOutlined";
-import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import BoltOutlinedIcon from "@mui/icons-material/BoltOutlined";
-import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
-import { motion } from "framer-motion";
+  SiReact,
+  SiJavascript,
+  SiHtml5,
+  SiTailwindcss,
+  SiFigma,
+  SiNodedotjs,
+  SiExpress,
+  SiJsonwebtokens,
+  SiMongodb,
+  SiMongoose,
+  SiGit,
+  SiGithub,
+  SiPostman,
+  SiJira,
+  SiSitecore,
+  SiClaude,
+  SiGithubcopilot,
+  SiGoogle,
+} from "react-icons/si";
 import {
-  defaultViewport,
-  easeCustom,
-  itemScaleIn,
-  staggerContainer,
-} from "../../utils/animations";
+  FaCss3Alt,
+  FaCode,
+  FaMobileScreen,
+  FaDiagramProject,
+  FaShieldHalved,
+  FaLayerGroup,
+  FaDatabase,
+} from "react-icons/fa6";
+import { VscVscode } from "react-icons/vsc";
 import "./Skills.css";
 
-const primaryStack = [
-  { label: "React.js", icon: <CodeOutlinedIcon /> },
-  { label: "JavaScript ES6+", icon: <BoltOutlinedIcon /> },
-  { label: "Node.js", icon: <HubOutlinedIcon /> },
-  { label: "Express.js", icon: <RocketLaunchOutlinedIcon /> },
-  { label: "MongoDB", icon: <StorageOutlinedIcon /> },
-  { label: "Material UI", icon: <PaletteOutlinedIcon /> },
-  { label: "REST APIs", icon: <HubOutlinedIcon /> },
-  { label: "JWT Auth", icon: <LockOutlinedIcon /> },
-  { label: "Git / GitHub", icon: <GitHubIcon /> },
-  { label: "Vite", icon: <BoltOutlinedIcon /> },
-  { label: "Responsive Design", icon: <PhoneIphoneOutlinedIcon /> },
-  { label: "UI Engineering", icon: <LayersOutlinedIcon /> },
-];
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const skillGroups = [
+const GROUPS = [
   {
-    icon: <CodeOutlinedIcon />,
-    title: "Frontend Engineering",
-    subtitle:
-      "Building production-grade React interfaces with clean architecture.",
+    name: "Frontend",
+    note: "Interfaces that load fast and work on every screen size.",
     items: [
-      "React.js",
-      "Hooks & State Patterns",
-      "Component Architecture",
-      "SPA Performance",
-      "Clean Code",
+      { label: "React.js", Icon: SiReact },
+      { label: "JavaScript", Icon: SiJavascript },
+      { label: "React Hooks", Icon: FaCode },
+      { label: "HTML5", Icon: SiHtml5 },
+      { label: "CSS3", Icon: FaCss3Alt },
+      { label: "Tailwind CSS", Icon: SiTailwindcss },
+      { label: "Responsive design", Icon: FaMobileScreen },
+      { label: "Figma to code", Icon: SiFigma },
     ],
-    level: 92,
   },
   {
-    icon: <PaletteOutlinedIcon />,
-    title: "Design Systems",
-    subtitle:
-      "Creating scalable, consistent UI with modern component libraries.",
+    name: "Backend",
+    note: "APIs, logins and permissions, so each user only sees their own data.",
     items: [
-      "Material UI",
-      "Emotion CSS-in-JS",
-      "Theme Tokens",
-      "Typography Systems",
-      "Responsive Grids",
+      { label: "Node.js", Icon: SiNodedotjs },
+      { label: "Express.js", Icon: SiExpress },
+      { label: "REST API design", Icon: FaDiagramProject },
+      { label: "JWT authentication", Icon: SiJsonwebtokens },
+      { label: "Role-based access", Icon: FaShieldHalved },
+      { label: "MVC architecture", Icon: FaLayerGroup },
     ],
-    level: 88,
   },
   {
-    icon: <PhoneIphoneOutlinedIcon />,
-    title: "Responsive Design",
-    subtitle: "Pixel-perfect interfaces across all devices and screen sizes.",
+    name: "Database",
+    note: "Data models for accounts, records and appointments.",
     items: [
-      "Mobile-First",
-      "Flexbox / Grid",
-      "Breakpoint Strategy",
-      "Cross-browser",
-      "Performance",
+      { label: "MongoDB", Icon: SiMongodb },
+      { label: "Mongoose", Icon: SiMongoose },
+      { label: "Schema design", Icon: FaDatabase },
     ],
-    level: 90,
   },
   {
-    icon: <HubOutlinedIcon />,
-    title: "API Integration",
-    subtitle:
-      "Connecting frontends to backends with modern data patterns.",
+    name: "Tools",
+    note: "Version control, API testing and sprint tracking with the team.",
     items: [
-      "REST APIs",
-      "Fetch / Axios",
-      "JWT Authentication",
-      "Error Handling",
-      "Data Fetching",
+      { label: "Git", Icon: SiGit },
+      { label: "GitHub", Icon: SiGithub },
+      { label: "Postman", Icon: SiPostman },
+      { label: "Jira", Icon: SiJira },
+      { label: "Figma", Icon: SiFigma },
+      { label: "VS Code", Icon: VscVscode },
+      { label: "Sitecore", Icon: SiSitecore },
     ],
-    level: 85,
   },
   {
-    icon: <BuildOutlinedIcon />,
-    title: "Tools & Workflow",
-    subtitle:
-      "Streamlined development with modern tooling and best practices.",
+    name: "AI assisted development",
+    note: "Used for drafts and debugging. I review every line before it ships.",
     items: [
-      "Vite",
-      "ESLint / Prettier",
-      "Git Flow",
-      "npm Scripts",
-      "Figma Handoff",
+      { label: "Claude", Icon: SiClaude },
+      { label: "GitHub Copilot", Icon: SiGithubcopilot },
+      { label: "Google Antigravity", Icon: SiGoogle },
     ],
-    level: 87,
-  },
-  {
-    icon: <RocketLaunchOutlinedIcon />,
-    title: "MERN Stack",
-    subtitle:
-      "Full-stack development from frontend React to Node.js backends.",
-    items: [
-      "MongoDB",
-      "Express.js",
-      "Mongoose ODM",
-      "MVC Architecture",
-      "Database Design",
-    ],
-    level: 82,
   },
 ];
 
 export default function Skills() {
+  const root = useRef(null);
+
+  useGSAP(
+    () => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+
+      gsap.utils.toArray(".skills__rule", root.current).forEach((rule) => {
+        gsap.fromTo(
+          rule,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 1.3,
+            ease: "expo.out",
+            scrollTrigger: { trigger: rule, start: "top 88%", once: true },
+          }
+        );
+      });
+
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+      }
+    },
+    { scope: root }
+  );
+
   return (
-    <Box component="section" id="skills" className="skills-section">
-      {/* Ambient background */}
-      <Box className="skills-section__bg" aria-hidden="true">
-        <Box className="skills-section__grid" />
-        <Box className="skills-section__glow skills-section__glow--1" />
-        <Box className="skills-section__glow skills-section__glow--2" />
-      </Box>
+    <section className="skills" id="skills" ref={root} aria-labelledby="skills-title">
+      <h2 id="skills-title" className="skills__title">
+        What I build with
+      </h2>
 
-      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={defaultViewport}
-          transition={{ duration: 0.7, ease: easeCustom }}
-        >
-          <Box className="skills-header">
-            <Typography component="span" className="section-eyebrow">
-              What I Work With
-            </Typography>
-            <Typography variant="h2" className="section-title">
-              Core Skills{" "}
-              <span className="section-title-accent">& Stack</span>
-            </Typography>
-            <Typography component="p" className="section-desc">
-              Production-focused React engineering with{" "}
-              <strong>MERN stack</strong> expertise. I specialize in clean,
-              scalable, and performant UI development.
-            </Typography>
-          </Box>
-        </motion.div>
-
-        {/* Primary Stack Showcase */}
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={defaultViewport}
-          transition={{ duration: 0.75, ease: easeCustom }}
-        >
-          <Card className="skills-primary-stack" elevation={0}>
-            <Box className="skills-primary__header">
-              <Box className="skills-primary__meta">
-                <span className="skills-primary__label">PRIMARY TECH STACK</span>
-                <span className="skills-primary__line" />
-              </Box>
-              <Typography component="h3" className="skills-primary__title">
-                Daily Driver Technologies
-              </Typography>
-              <Typography component="p" className="skills-primary__subtitle">
-                The modern, production-grade tools I use every day to ship fast,
-                reliable, and beautiful web experiences.
-              </Typography>
-            </Box>
-
-            <motion.div
-              variants={staggerContainer(0.04, 0.2)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="skills-primary__tags"
-            >
-              {primaryStack.map((tech) => (
-                <motion.div
-                  key={tech.label}
-                  variants={itemScaleIn}
-                  whileHover={{ y: -3, scale: 1.02 }}
-                  transition={{ duration: 0.2 }}
-                  className="skills-primary__tag"
-                  title={tech.label}
-                >
-                  <Box className="skills-primary__icon">{tech.icon}</Box>
-                  <span className="skills-primary__tag-label">{tech.label}</span>
-                </motion.div>
+      <div className="skills__list">
+        {GROUPS.map((group) => (
+          <div className="skills__row" key={group.name}>
+            <span className="skills__rule" aria-hidden="true" />
+            <div className="skills__head">
+              <h3>{group.name}</h3>
+              <p>{group.note}</p>
+            </div>
+            <ul className="skills__items">
+              {group.items.map(({ label, Icon }) => (
+                <li key={label}>
+                  <Icon className="skills__icon" aria-hidden="true" />
+                  <span>{label}</span>
+                </li>
               ))}
-            </motion.div>
-          </Card>
-        </motion.div>
-
-        {/* Skill Groups Grid */}
-        <Box className="skills-grid-meta" aria-hidden="true">
-          <span className="skills-grid-id">EXPERTISE / DOMAINS</span>
-          <span className="skills-grid-line" />
-        </Box>
-
-        <Grid container spacing={{ xs: 2.5, md: 3 }} className="skills-grid">
-          {skillGroups.map((group, i) => (
-            <Grid item key={group.title} xs={12} sm={6} md={4}>
-              <SkillCard group={group} index={i} />
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
-    </Box>
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
-
-function SkillCard({ group, index }) {
-  return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 35 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: 0.65,
-            delay: (index % 3) * 0.1,
-            ease: easeCustom,
-          },
-        },
-      }}
-      initial="hidden"
-      whileInView="visible"
-      viewport={defaultViewport}
-      whileHover={{ y: -6 }}
-      style={{ height: "100%" }}
-    >
-      <Card className="skill-card" elevation={0}>
-        <CardContent sx={{ p: 0, height: "100%" }}>
-          {/* Header with icon */}
-          <Box className="skill-card__header">
-            <Box className="skill-card__icon">{group.icon}</Box>
-            <Box className="skill-card__num" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </Box>
-          </Box>
-
-          {/* Title + subtitle */}
-          <Typography variant="h3" className="skill-card__title">
-            {group.title}
-          </Typography>
-          <Typography component="p" className="skill-card__subtitle">
-            {group.subtitle}
-          </Typography>
-
-          {/* Proficiency bar */}
-          <Box className="skill-card__level">
-            <Box className="skill-card__level-meta">
-              <span className="skill-card__level-label">Proficiency</span>
-              <span className="skill-card__level-val">{group.level}%</span>
-            </Box>
-            <Box className="skill-card__level-track">
-              <motion.div
-                className="skill-card__level-fill"
-                variants={{
-                  hidden: { width: "0%" },
-                  visible: {
-                    width: `${group.level}%`,
-                    transition: {
-                      duration: 1.1,
-                      delay: 0.2 + (index % 3) * 0.1,
-                      ease: easeCustom,
-                    },
-                  },
-                }}
-              />
-            </Box>
-          </Box>
-
-          {/* Tags */}
-          <Box className="skill-card__tags">
-            {group.items.map((item) => (
-              <span key={item} className="skill-tag">
-                {item}
-              </span>
-            ))}
-          </Box>
-        </CardContent>
-      </Card>
-    </motion.div>
-  );
-}
