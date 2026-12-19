@@ -114,6 +114,7 @@ export default function Hero() {
             <a className="hero__btn" href={`mailto:${personal.email}`}>
               Email me
             </a>
+            <a className="hero__btn" href="/Ali-Haider_Resume.pdf" download="Ali-Haider_Resume.pdf">Download resume</a>
           </div>
         </div>
       </div>

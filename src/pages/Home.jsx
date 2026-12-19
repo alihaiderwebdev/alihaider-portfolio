@@ -8,6 +8,7 @@ import Certificates from "../components/Certificates/Certificates";
 import Contact from "../components/Contact/Contact";
 import Footer from "../components/Footer/Footer";
 import Cinematic from "../components/Cinematic/Cinematic";
+import WhatsAppButton from "../components/WhatsApp/WhatsAppButton";
 import Marquee from "../components/Marquee/Marquee";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
     <>
       <Navbar />
       <Cinematic />
+      <WhatsAppButton />
       <main>
         <Hero />
         <Marquee />

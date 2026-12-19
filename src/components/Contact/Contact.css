@@ -96,3 +96,8 @@
   .contact { grid-template-columns: 1fr; min-height: 0; padding: 4rem 1rem 3rem; }
   .contact__form { grid-template-columns: 1fr; }
 }
+.contact__tools a.contact__wa {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+  background: #25d366; border: 1px solid #25d366; color: #0d0a0b; font-weight: 700;
+}
+.contact__tools a.contact__wa:hover { background: #fff1d0; border-color: #fff1d0; color: #0d0a0b; }

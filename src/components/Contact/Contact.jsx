@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { personal } from "../../data/portfolio";
+import { FaWhatsapp } from "react-icons/fa6";
+import { WHATSAPP_URL } from "../WhatsApp/WhatsAppButton";
 import "./Contact.css";
 
 const TYPES = [
@@ -73,6 +75,7 @@ export default function Contact() {
           <button type="button" className="contact__copy" onClick={copyEmail}>
             Copy email
           </button>
+          <a className="contact__wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><FaWhatsapp aria-hidden="true" /> WhatsApp</a>
           <a className="contact__call" href="tel:+923048258141" aria-label="Call Ali Haider">Call</a>
           
           <a href={personal.links.linkedin} target="_blank" rel="noopener noreferrer">

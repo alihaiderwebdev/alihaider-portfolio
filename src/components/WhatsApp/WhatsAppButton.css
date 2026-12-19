@@ -1,0 +1,30 @@
+.wa {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9500;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.75rem 1.2rem; border-radius: 999px;
+  background: #25d366; color: #0d0a0b; text-decoration: none;
+  font: 700 0.95rem "Plus Jakarta Sans", system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  animation: waIn 0.6s 2.5s both cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s, background 0.3s;
+}
+.wa::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 2px solid #25d366; opacity: 0; pointer-events: none;
+  animation: waPulse 2.8s 3.5s infinite;
+}
+.wa:hover { transform: translateY(-3px); background: #fff1d0; }
+.wa:focus-visible { outline: 2px solid #fff1d0; outline-offset: 3px; }
+.wa__icon { width: 1.5rem; height: 1.5rem; flex: none; }
+
+@keyframes waIn { from { opacity: 0; transform: translateY(16px) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes waPulse { 0% { opacity: 0.7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.35); } }
+
+@media (max-width: 640px) {
+  .wa { right: 1rem; bottom: 1rem; padding: 0.85rem; }
+  .wa__label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa { animation: none; }
+  .wa::before { animation: none; display: none; }
+}
