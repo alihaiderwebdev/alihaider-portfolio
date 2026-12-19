@@ -32,6 +32,7 @@ import {
   FaDatabase,
 } from "react-icons/fa6";
 import { VscVscode } from "react-icons/vsc";
+import { RiOpenaiFill } from "react-icons/ri";
 import "./Skills.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -92,6 +93,7 @@ const GROUPS = [
       { label: "Claude", Icon: SiClaude },
       { label: "GitHub Copilot", Icon: SiGithubcopilot },
       { label: "Google Antigravity", Icon: SiGoogle },
+      { label: "Codex", Icon: RiOpenaiFill },
     ],
   },
 ];
