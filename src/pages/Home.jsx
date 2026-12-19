@@ -1,33 +1,39 @@
+import { lazy, Suspense } from "react";
 import Navbar from "../components/Navbar/Navbar";
 import Hero from "../components/Hero/Hero";
-import About from "../components/About/About";
-import Skills from "../components/Skills/Skills";
-import Projects from "../components/Projects/Projects";
-import Experience from "../components/Experience/Experience";
-import Certificates from "../components/Certificates/Certificates";
-import Contact from "../components/Contact/Contact";
-import Footer from "../components/Footer/Footer";
-import Cinematic from "../components/Cinematic/Cinematic";
-import WhatsAppButton from "../components/WhatsApp/WhatsAppButton";
 import Marquee from "../components/Marquee/Marquee";
+import WhatsAppButton from "../components/WhatsApp/WhatsAppButton";
+
+const About = lazy(() => import("../components/About/About"));
+const Skills = lazy(() => import("../components/Skills/Skills"));
+const Projects = lazy(() => import("../components/Projects/Projects"));
+const Experience = lazy(() => import("../components/Experience/Experience"));
+const Certificates = lazy(() => import("../components/Certificates/Certificates"));
+const Contact = lazy(() => import("../components/Contact/Contact"));
+const Cinematic = lazy(() => import("../components/Cinematic/Cinematic"));
+const Footer = lazy(() => import("../components/Footer/Footer"));
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <Cinematic />
       <WhatsAppButton />
       <main>
         <Hero />
         <Marquee />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Certificates />
-        <Contact />
+        <Suspense fallback={null}>
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Certificates />
+          <Contact />
+          <Cinematic />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </>
   );
 }

@@ -608,3 +608,5 @@ html.lenis, html.lenis body {
   }
   section { page-break-inside: avoid; }
 }
+:root { --bg-base: #0d0a0b; --accent: #c8a24a; }
+::selection { background: #c8a24a; color: #0d0a0b; }
