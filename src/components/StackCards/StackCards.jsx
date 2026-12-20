@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import healthcareImg from "../../assets/images/healcareProject.webp";
-import aluraImg from "../../assets/images/aluraReset.webp";
 import "./StackCards.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,36 +11,36 @@ const CARDS = [
     title: "Healthcare software",
     text: "EHR, practice management and appointment systems, with separate access for patients, doctors and staff.",
     tags: ["React", "Node.js", "MongoDB"],
-    photo: { src: "/stack/stack-1.jpg", alt: "Doctor reviewing patient information on a tablet" },
+    photo: { src: "/stack/stack-1.webp", alt: "Doctor reviewing patient information on a tablet" },
     fallback: { kind: "shot", src: healthcareImg, alt: "Healthcare appointment system dashboards" },
   },
   {
     title: "SaaS and web applications",
     text: "Dashboards, user accounts and role-based permissions, built from the database to the screen.",
     tags: ["React", "Express", "MongoDB"],
-    photo: { src: "/stack/stack-2.jpg", alt: "Laptop showing analytics charts on a dashboard" },
+    photo: { src: "/stack/stack-2.webp", alt: "Laptop showing analytics charts on a dashboard" },
     fallback: { kind: "dash" },
   },
   {
     title: "Business websites",
     text: "Fast, responsive sites built from your Figma designs, working on every screen size.",
     tags: ["React", "Tailwind CSS", "Figma"],
-    photo: null,
-    fallback: { kind: "shot", src: aluraImg, alt: "Alura Reset website built from Figma designs" },
+    photo: { src: "/stack/stack-3.webp", alt: "Photo illustrating business websites" },
+    fallback: { kind: "site" },
   },
   {
-    title: "APIs and security",
-    text: "REST APIs with JWT login and role-based access control, so every user only sees their own data.",
-    tags: ["Node.js", "Express", "JWT"],
-    photo: { src: "/stack/stack-4.jpg", alt: "Photo illustrating secure API development" },
-    fallback: { kind: "api" },
+    title: "Multi-tenant platforms",
+    text: "One application serving many clinics or businesses, with each one's users, roles and data kept separate.",
+    tags: ["Node.js", "MongoDB", "RBAC"],
+    photo: { src: "/stack/stack-4.webp", alt: "Photo illustrating multi-tenant platforms" },
+    fallback: { kind: "tenant" },
   },
   {
-    title: "Content managed sites",
-    text: "React pages in Sitecore with drag and drop layouts, so editors can publish without waiting for a developer.",
-    tags: ["React", "Sitecore"],
-    photo: { src: "/stack/stack-5.jpg", alt: "Photo illustrating website content editing" },
-    fallback: { kind: "cms" },
+    title: "Landing pages and marketing sites",
+    text: "Fast, SEO-ready pages that explain one offer clearly and turn visitors into enquiries.",
+    tags: ["React", "SEO", "Tailwind CSS"],
+    photo: { src: "/stack/stack-5.webp", alt: "Laptop showing a colourful design in low light" },
+    fallback: { kind: "landing" },
   },
 ];
 
@@ -67,24 +66,69 @@ function Drawn({ f }) {
       </div>
     );
   }
-  if (f.kind === "api") {
+  if (f.kind === "site") {
     return (
-      <div className="sc__visual sc__viz sc__viz--api" aria-hidden="true">
-        <code>
-          <b>GET</b> /api/patients{"\n"}
-          <em>Authorization:</em> Bearer eyJhbGci...{"\n"}
-          <em>role:</em> doctor{"\n"}
-          <strong>200 OK</strong> own records only
-        </code>
+      <div className="sc__visual sc__viz sc__viz--site" role="img" aria-label="Illustration of a business website in a browser window, with a phone version in front">
+        <div className="w-browser">
+          <div className="w-bar">
+            <i /><i /><i />
+            <span>yourbusiness.com</span>
+          </div>
+          <div className="w-page">
+            <div className="w-nav">
+              <b />
+              <span><i /><i /><i /></span>
+              <em>Contact</em>
+            </div>
+            <div className="w-hero">
+              <div className="w-copy">
+                <i /><i /><u />
+                <strong>Book now</strong>
+              </div>
+              <div className="w-pic" />
+            </div>
+            <div className="w-cards"><i /><i /><i /></div>
+          </div>
+        </div>
+        <div className="w-phone">
+          <b /><i /><i /><strong />
+        </div>
+      </div>
+    );
+  }
+  if (f.kind === "tenant") {
+    return (
+      <div className="sc__visual sc__viz sc__viz--tenant" role="img" aria-label="Diagram: three clinics share one application, and each has its own separate section of the database">
+        <div className="m-row">
+          {["Clinic A", "Clinic B", "Clinic C"].map((n, i) => (
+            <div className={"m-tenant m-t" + i} key={n}>
+              <b>{n}</b>
+              <span className="m-users"><i /><i /><i /></span>
+            </div>
+          ))}
+        </div>
+        <div className="m-arrows"><i /><i /><i /></div>
+        <div className="m-app">One application: React and Node.js</div>
+        <div className="m-arrows"><i /><i /><i /></div>
+        <div className="m-db">
+          <span className="m-p0">A</span>
+          <span className="m-p1">B</span>
+          <span className="m-p2">C</span>
+        </div>
+        <p className="m-note">Every record carries a tenant ID, so each clinic only sees its own data.</p>
       </div>
     );
   }
   return (
-    <div className="sc__visual sc__viz sc__viz--cms" aria-hidden="true">
-      <span className="c-block">Header</span>
-      <span className="c-block c-block--tall">Hero banner</span>
-      <span className="c-block c-block--drop">Drop component here</span>
-      <span className="c-block">Footer</span>
+    <div className="sc__visual sc__viz sc__viz--landing" aria-hidden="true">
+      <span className="l-nav" />
+      <span className="l-hero">
+        <i /><i />
+        <b>Get started</b>
+      </span>
+      <span className="l-feats">
+        <i /><i /><i />
+      </span>
     </div>
   );
 }
