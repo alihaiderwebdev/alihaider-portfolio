@@ -125,3 +125,9 @@
   .certs__dialog[open], .certs__dialog[open]::backdrop { animation: none; }
   .certs__thumb, .certs__frame::before, .certs__frame::after { transition: none; }
 }
+.certs__learned { margin: 0 0 1.1rem; padding: 0; list-style: none; }
+.certs__learned li { position: relative; padding-left: 1.1rem; margin-bottom: 0.35rem; color: #d8d2c3; font-size: 0.9rem; line-height: 1.5; }
+.certs__learned li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; background: #c8a24a; }
+@media (min-width: 1100px) {
+  .certs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+}

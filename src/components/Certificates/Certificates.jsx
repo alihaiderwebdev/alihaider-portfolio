@@ -24,6 +24,24 @@ const CERTS = [
     ref: "udevs-2026-mip-0001",
     alt: "U Devs certificate of internship: Ali Haider, Full Stack Web Developer Intern",
   },
+
+  {
+    id: "nvidia",
+    src: "/certificates/nvidia-certificate.webp",
+    kind: "Course certificate",
+    title: "AI for All: From Basics to GenAI Practice",
+    issuer: "NVIDIA",
+    period: "Dec 2026",
+    result: null,
+    ref: null,
+    learned: [
+      "The AI workflow: data preparation, model training, optimization and deployment.",
+      "How generative AI and large language models work, at a high level.",
+      "How foundation models respond to prompts, and how a clear prompt improves the result.",
+
+    ],
+    alt: "NVIDIA certificate of completion: Ali Haider, AI for All: From Basics to GenAI Practice",
+  },
 ];
 
 const canTilt = () =>
@@ -104,6 +122,7 @@ export default function Certificates() {
               <p className="certs__kind">{c.kind}</p>
               <h3>{c.title}</h3>
               <p className="certs__issuer">{c.issuer}</p>
+              {c.learned && (<ul className="certs__learned">{c.learned.map((l) => (<li key={l}>{l}</li>))}</ul>)}
               <dl className="certs__meta">
                 <div>
                   <dt>Period</dt>
@@ -115,10 +134,7 @@ export default function Certificates() {
                     <dd>{c.result}</dd>
                   </div>
                 )}
-                <div>
-                  <dt>Certificate ID</dt>
-                  <dd>{c.ref}</dd>
-                </div>
+                {c.ref && (<div><dt>Certificate ID</dt><dd>{c.ref}</dd></div>)}
               </dl>
             </div>
           </article>
