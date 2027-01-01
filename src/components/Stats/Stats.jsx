@@ -7,7 +7,7 @@ import "./Stats.css";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const STATS = [
-  { value: 10, suffix: "+", label: "Pages built in Sitecore" },
+  { value: 100, suffix: "+", label: "Pages built in Sitecore" },
   { value: 25, suffix: "+", label: "UI bugs resolved in sprints" },
   { value: 12, suffix: "+", label: "REST APIs with JWT and RBAC" },
   { value: 3, suffix: "", label: "Role dashboards: Patient, Doctor, Admin" },
