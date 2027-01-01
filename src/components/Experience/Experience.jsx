@@ -30,7 +30,7 @@ const ROLES = [
     company: "7Kings Code",
     place: "Lahore, Pakistan, on-site",
     bullets: [
-      "Built 10+ responsive pages in Sitecore Page Builder using React component architecture.",
+      "Built 100+ responsive pages in Sitecore Page Builder using React component architecture.",
       "Implemented drag-and-drop dynamic layouts so non-technical editors could publish pages without developer help.",
       "Resolved 25+ UI/UX bugs through Jira in sprint cycles.",
       "Collaborated with senior developers in Agile sprints and sprint reviews.",

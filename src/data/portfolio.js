@@ -79,9 +79,9 @@ export const projects = [
   //   badge: "Sitecore · React",
   //   featured: false,
   //   description:
-  //     "Built 10+ responsive pages in Sitecore Page Builder with drag-and-drop layouts. Cut manual page-assembly time by ~40% enabling non-technical editors to publish independently.",
+  //     "Built 100+ responsive pages in Sitecore Page Builder with drag-and-drop layouts. Cut manual page-assembly time by ~40% enabling non-technical editors to publish independently.",
   //   metrics: [
-  //     { value: "10+", label: "Pages Built" },
+  //     { value: "100+", label: "Pages Built" },
   //     { value: "40%", label: "Time Saved" },
   //     { value: "100%", label: "Cross-Device" },
   //   ],
@@ -112,7 +112,7 @@ export const experience = [
     period: "Jan 2026 – April 2026",
     type: "On-site",
     bullets: [
-      "Built 10+ responsive pages in Sitecore Page Builder with React component architecture, cutting manual page-assembly time by ~40%.",
+      "Built 100+ responsive pages in Sitecore Page Builder with React component architecture, cutting manual page-assembly time by ~40%.",
       "Implemented drag-and-drop dynamic layouts enabling non-technical editors to publish pages without developer intervention.",
       "Resolved 25+ UI/UX bugs via Jira in sprint cycles, achieving zero-defect handoffs with QA and 100% cross-device consistency.",
       "Collaborated in sprint reviews with senior developers and product leads in Agile delivery workflows.",

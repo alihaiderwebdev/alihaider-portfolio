@@ -16,7 +16,7 @@ const CREDITS = [
   ["Before", "Frontend Developer Intern at 7Kings Code, January to April 2026"],
   [
     "Built",
-    "10+ responsive pages in Sitecore, 12+ REST APIs with JWT authentication and RBAC, and a healthcare platform with Patient, Doctor and Admin dashboards",
+    "100+ responsive pages in Sitecore, 12+ REST APIs with JWT authentication and RBAC, and a healthcare platform with Patient, Doctor and Admin dashboards",
   ],
   ["Stack", "React.js, Node.js, Express.js, MongoDB"],
   ["Based in", "Lahore, Pakistan. Open to remote work."],
